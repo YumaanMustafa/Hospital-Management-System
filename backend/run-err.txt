@@ -1,0 +1,33 @@
+C:\Users\YAMAAN\Music\TDC\tdc-website\backend\node_modules\@prisma\client\src\runtime\getPrismaClient.ts:260
+        throw new PrismaClientInitializationError(
+              ^
+PrismaClientInitializationError: `PrismaClient` needs to be constructed with a non-empty, valid `PrismaClientOptions`:
+
+```
+new PrismaClient({
+  ...
+})
+```
+
+or
+
+```
+constructor() {
+  super({ ... });
+}
+```
+          
+    at new t (C:\Users\YAMAAN\Music\TDC\tdc-website\backend\node_modules\@prisma\client\src\runtime\getPrismaClient.ts:260:15)
+    at Object.<anonymous> (C:\Users\YAMAAN\Music\TDC\tdc-website\backend\controllers\appointmentController.ts:5:16)
+    at Module._compile (node:internal/modules/cjs/loader:1706:14)
+    at node:internal/modules/cjs/loader:1839:10
+    at Object.require.extensions.<computed> [as .js] (C:\Users\YAMAAN\Music\TDC\tdc-website\backend\node_modules\ts-node\src\index.ts:1608:43)
+    at Module.load (node:internal/modules/cjs/loader:1441:32)
+    at Function._load (node:internal/modules/cjs/loader:1263:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:237:24)
+    at Module.require (node:internal/modules/cjs/loader:1463:12) {
+  clientVersion: '7.4.1',
+  errorCode: undefined,
+  retryable: undefined
+}

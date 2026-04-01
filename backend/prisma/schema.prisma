@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  role      String   @default("PATIENT") // ADMIN, DOCTOR, PATIENT
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Patient {
+  id                  String   @id @default(uuid())
+  fullName            String
+  age                 Int
+  gender              String
+  country             String
+  phoneNumber         String
+  email               String   @unique
+  diabetesType        String?
+  currentMedications  String?
+  appointments        Appointment[]
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+}
+
+model Appointment {
+  id               String   @id @default(uuid())
+  patient          Patient  @relation(fields: [patientId], references: [id])
+  patientId        String
+  message          String?  @db.Text
+  status           String   @default("PENDING") // PENDING, CONFIRMED, CANCELLED
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
